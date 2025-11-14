@@ -1,0 +1,15 @@
+<html>
+    <head>
+        <title>Live Page</title>
+    </head>
+    <body>
+        <script>
+            const events = new EventSource("/stream-logs")
+
+            events.onmessage = (event) => {
+                const data = JSON.parse(event.data)
+                console.log(data.name)
+            }
+        </script>
+    </body>
+</html>
